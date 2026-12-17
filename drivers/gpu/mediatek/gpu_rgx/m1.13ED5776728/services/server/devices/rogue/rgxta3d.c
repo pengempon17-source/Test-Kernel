@@ -1118,9 +1118,9 @@ void RGXProcessRequestFreelistsReconstruction(PVRSRV_RGXDEV_INFO *psDevInfo,
 
 	for (ui32Loop = 0; ui32Loop < ui32FreelistsCount; ui32Loop++)
 	{
-		sTACCBCmd.uCmdData.sFreeListsReconstructionData.aui32FreelistIDs[ui32Loop] = paui32Freelists[ui32Loop] |
+		sTACCBCmd.uCmdData.sFreeListsReconstructionData.aui32FreelistIDs[ui32Loop] = ((volatile IMG_UINT32 *)paui32Freelists)[ui32Loop] |
 				RGXFWIF_FREELISTS_RECONSTRUCTION_FAILED_FLAG;
-		aui32FinalFreelists[ui32Loop] = paui32Freelists[ui32Loop];
+		aui32FinalFreelists[ui32Loop] = ((volatile IMG_UINT32 *)paui32Freelists)[ui32Loop];
 	}
 
 	ui32FinalFreelistsCount = ui32FreelistsCount;
