@@ -54,7 +54,11 @@ jobs:
 
       - name: Integrate SukiSU Nova
         run: |
-          curl -fLSs "https://git.zako.shirkneko.top:20004/shirkneko/SukiSU/raw/branch/main/kernel/setup.sh" -o /tmp/setup.sh && bash /tmp/setup.sh builtin && ls -la drivers/kernelsu
+          set -o pipefail
+          curl -fLSs "https://raw.githubusercontent.com/SukiSU-Nova/SukiSU-Nova/refs/heads/main/kernel/setup.sh" \
+            | sed 's|https://git.zako.shirkneko.top:20004/shirkneko/SukiSU|https://github.com/SukiSU-Nova/SukiSU-Nova|g' \
+            | bash -s builtin
+          ls -la drivers/kernelsu/
 
           
       - name: Build kernel
