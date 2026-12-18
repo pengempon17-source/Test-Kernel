@@ -2058,3 +2058,11 @@ COMPAT_SYSCALL_DEFINE5(execveat, int, fd,
 				  argv, envp, flags);
 }
 #endif
+
+#ifdef CONFIG_KSU_MANUAL_HOOK
+int ksu_handle_post_execveat(int *fd, struct filename **filename_ptr,
+   void *argv, void *envp, int *flags, int *retval)
+{
+return 0;
+}
+#endif
