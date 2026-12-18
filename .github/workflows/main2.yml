@@ -1,4 +1,4 @@
-name: Build CKernel with SukiSU Nova
+name: Build CKernel with ReSukiSU
 
 on:
   push:
@@ -52,14 +52,10 @@ jobs:
           /tmp/gcc-aarch64/bin/aarch64-linux-android-gcc --version
           /tmp/gcc-arm/bin/arm-linux-androideabi-gcc --version
 
-      - name: Integrate SukiSU Nova
+      - name: Integrate ReSukiSU
         run: |
           set -o pipefail
-          curl -fLSs "https://raw.githubusercontent.com/SukiSU-Nova/SukiSU-Nova/refs/heads/main/kernel/setup.sh" \
-            | sed 's|https://git.zako.shirkneko.top:20004/shirkneko/SukiSU|https://github.com/SukiSU-Nova/SukiSU-Nova|g' \
-            | bash -s builtin
-          sed -i 's|^#include <linux/static_call.h>|#if LINUX_VERSION_CODE >= KERNEL_VERSION(5, 10, 0)\n#include <linux/static_call.h>\n#endif|' KernelSU/kernel/kernel_includes.h
-          sed -i 's|!access_ok(u64_to_user_ptr|!ksu_access_ok(u64_to_user_ptr|' KernelSU/kernel/extension/kpm/kpm.c
+          curl -fLSs "https://raw.githubusercontent.com/ReSukiSU/ReSukiSU/main/kernel/setup.sh" | bash
           ls -la drivers/kernelsu/
 
           
@@ -74,8 +70,9 @@ jobs:
           export CLANG_TRIPLE="aarch64-linux-gnu-"
 
           make O=out ARCH=${ARCH} ${KERNEL_DEFCONFIG}
+          grep -n -e KSU -e KPM out/.config || true
 
-          echo "Building CKernel with SukiSU Nova..."
+          echo "Building CKernel with ReSukiSU..."
           make -j$(nproc) \
             O=out \
             ARCH=${ARCH} \
