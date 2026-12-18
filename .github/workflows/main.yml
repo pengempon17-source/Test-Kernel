@@ -58,6 +58,7 @@ jobs:
           curl -fLSs "https://raw.githubusercontent.com/SukiSU-Nova/SukiSU-Nova/refs/heads/main/kernel/setup.sh" \
             | sed 's|https://git.zako.shirkneko.top:20004/shirkneko/SukiSU|https://github.com/SukiSU-Nova/SukiSU-Nova|g' \
             | bash -s builtin
+          sed -i 's|^#include <linux/static_call.h>|#if LINUX_VERSION_CODE >= KERNEL_VERSION(5, 10, 0)\n#include <linux/static_call.h>\n#endif|' KernelSU/kernel/kernel_includes.h
           ls -la drivers/kernelsu/
           
       - name: Build kernel
